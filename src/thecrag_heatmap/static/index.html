@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>theCrag Heatmap</title>
+  <link rel="stylesheet" href="/vendor/leaflet.css">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/vendor/leaflet.js"></script>
+  <script defer src="/vendor/leaflet-heat.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div><span class="eyebrow">Personal climbing logbook</span><h1>theCrag Heatmap</h1></div>
+    <button id="sync" type="button">Sync now</button>
+  </header>
+  <main>
+    <p class="status" id="sync-status" role="status">Checking sync status …</p>
+    <dl class="stats" aria-label="Statistics">
+      <div><dt>Total ascents</dt><dd id="total">–</dd></div>
+      <div><dt>On the map</dt><dd id="mapped">–</dd></div>
+      <div><dt>Total areas</dt><dd id="areas">–</dd></div>
+      <div><dt>Total routes</dt><dd id="routes">–</dd></div>
+      <div><dt>Last sync</dt><dd id="last">–</dd></div>
+    </dl>
+    <div class="workspace">
+      <aside class="sidebar" aria-label="Map filters and display">
+        <div class="section-title"><h2>Filters</h2><button type="reset" form="filters">Reset</button></div>
+        <form id="filters">
+          <div class="dates">
+            <label>From <input name="date_from" type="date"></label>
+            <label>To <input name="date_to" type="date"></label>
+          </div>
+          <label>Year <select name="year"></select></label>
+          <details class="multi-filter">
+            <summary>Discipline <span id="discipline-summary">All</span></summary>
+            <div class="choices" id="discipline-choices" role="group" aria-label="Disciplines"></div>
+          </details>
+          <details class="multi-filter">
+            <summary>Ascent style <span id="tick-summary">All</span></summary>
+            <div class="choices" id="tick-choices" role="group" aria-label="Ascent styles"></div>
+          </details>
+          <fieldset class="grade-filter">
+            <legend>Grade range</legend>
+            <div class="grade-bounds"><output for="grade-min" id="grade-min-label">–</output><output for="grade-max" id="grade-max-label">–</output></div>
+            <div id="grade-track" class="grade-track">
+              <input id="grade-min" aria-label="Minimum grade" type="range" min="0" max="1" value="0" disabled>
+              <input id="grade-max" aria-label="Maximum grade" type="range" min="0" max="1" value="1" disabled>
+            </div>
+          </fieldset>
+          <label>Climbing area <select name="area_id"></select></label>
+          <label>Country <select name="country"></select></label>
+        </form>
+        <details open>
+          <summary>Heatmap settings</summary>
+          <div id="appearance">
+            <label>Opacity <input id="opacity" type="range" min="0" max="100" value="80"></label>
+            <label>Radius <input id="radius" type="range" min="5" max="75" value="25"></label>
+            <label>Blur <input id="blur" type="range" min="0" max="50" value="18"></label>
+          </div>
+        </details>
+      </aside>
+      <section class="map-panel" aria-label="Map of ascents">
+        <div id="map"></div>
+        <div class="map-footer">
+          <p id="map-status" role="status">Loading map …</p>
+          <div class="legend"><span>Fewer</span><i></i><span>More</span></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
