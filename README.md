@@ -2,6 +2,8 @@
 
 A local web app for your personal theCrag climbing logbook. FastAPI serves ascents stored in DuckDB for a Leaflet heatmap with an OpenStreetMap basemap.
 
+![theCrag Heatmap dashboard with ascent statistics, filters, and an OpenStreetMap heatmap](docs/app-screenshot.png)
+
 ## Installation and API key
 
 You need Linux (such as Fedora), Python 3.12 or later, and [uv](https://docs.astral.sh/uv/). Run these commands from the project directory.
